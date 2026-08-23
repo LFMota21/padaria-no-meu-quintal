@@ -28,9 +28,9 @@
 
     </header>
 
-
     <!-- CONTEÚDO -->
 
+    
     <main>
        <div class="carrinho">
     <h2>🛒 Carrinho</h2>
@@ -39,6 +39,1251 @@
 
     <p id="total">Total: R$ 0,00</p>
 </div>
+
+<div class="dados-pedido">
+
+<select id="mesa">
+    <option value="">Selecione a mesa</option>
+    <option value="Mesa 1">Mesa 1</option>
+    <option value="Mesa 2">Mesa 2</option>
+    <option value="Mesa 3">Mesa 3</option>
+    <option value="Mesa 4">Mesa 4</option>
+    <option value="Mesa 5">Mesa 5</option>
+    <option value="Mesa 6">Mesa 6</option>
+    <option value="Mesa 7">Mesa 7</option>
+    <option value="Mesa 8">Mesa 8</option>
+    <option value="Mesa 9">Mesa 9</option>
+    <option value="Mesa 10">Mesa 10</option>
+</select>
+
+<button class="botao-finalizar" onclick="finalizarPedido()">
+    ✅ Finalizar Pedido
+</button>
+
+</script>
+
+</div>
+
+<button class="botao-limpar" onclick="limparCarrinho()">
+    🗑️ Limpar Carrinho
+</button>
+        <h2>Cardápio</h2>
+
+
+        <!-- ABAS -->
+
+        <div class="abas">
+
+            <button class="aba" onclick="mostrarAba('café-da-manhã', this)">
+                ☕ Café da Manhã
+            </button>
+
+            <button class="aba ativa" onclick="mostrarAba('caldos', this)">
+                🍲 Caldos
+            </button>
+
+            <button class="aba" onclick="mostrarAba('porcoes', this)">
+                🍟 Porções
+            </button>
+
+            <button class="aba" onclick="mostrarAba('pizzas', this)">
+                🍕 Pizzas
+            </button>
+
+            <button class="aba" onclick="mostrarAba('lanches', this)">
+                🍔 Lanches
+            </button>
+
+            <button class="aba" onclick="mostrarAba('bebidas', this)">
+                🥤 Bebidas
+            </button>
+
+            <button class="aba" onclick="mostrarAba('cervejas', this)">
+                🍺 Cervejas
+            </button>
+
+           
+
+        </div>
+
+        <section class="conteudo-aba" id="café-da-manhã">
+   <div class="produto" data-produto="Café com leite">
+    <span>Café com leite</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 5,00</strong>
+        <button onclick="adicionarProduto('Café com leite', 5)">
+    Adicionar
+</button>
+    </div>
+</div>
+ 
+ <div class="produto" data-produto="Café Puro">
+    <span>Café Puro</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 5,00</strong>
+        <button onclick="adicionarProduto('Café Puro', 5)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+
+                   <div class="produto" data-produto="Chocolate quente">
+    <span>Chocolate quente</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 5,00</strong>
+        <button onclick="adicionarProduto('Chocolate quente', 5)">
+    Adicionar
+</button>
+    </div>
+</div>
+                      <div class="produto" data-produto="Café expresso">
+    <span>Café expresso</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 8,00</strong>
+        <button onclick="adicionarProduto('Café expresso', 8)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+                     <div class="produto" data-produto="Capuccino">
+    <span>Capuccino</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 8,00</strong>
+        <button onclick="adicionarProduto('Capuccino', 8)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+                    <div class="produto" data-produto="Pingado">
+    <span>Pingado</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 8,00</strong>
+        <button onclick="adicionarProduto('Pingado', 8)">
+    Adicionar
+</button>
+    </div>
+</div>
+<div class="produto" data-produto="Pão com ovo">
+
+    <span>Pão com ovo</span>
+
+    <div class="acoes-produto">
+
+        <strong>R$ 6,00</strong>
+
+        <button onclick="adicionarPaoComOvo()">
+    Adicionar
+</button>
+
+        <button onclick="togglePersonalizacao('paoOvo')">
+            Personalizar
+        </button>
+
+    </div>
+
+</div>
+
+<div  id="paoOvo" class="personalizacao">
+
+    <h4>🍞 Personalize seu pão</h4>
+
+    <label>
+        <input type="checkbox">
+        Queijo (+R$ 2,00)
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Presunto (+R$ 2,00)
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Ovo Extra (+R$ 2,00)
+    </label>
+
+    </div>
+</div>
+
+                   <div class="produto" data-produto="Saida requeijão">
+    <span>Saida requeijão</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 7,00</strong>
+        <button onclick="adicionarProduto('Saida requeijão', 7)">
+    Adicionar
+</button>
+    </div>
+</div>
+         <div class="produto" data-produto="Pão na chapa">
+
+    <span>Pão na chapa</span>
+
+    <div class="acoes-produto">
+
+        <strong>R$ 5,00</strong>
+
+       <button onclick="adicionarPaonachapa()">
+    Adicionar
+</button>
+
+        <button onclick="togglePersonalizacao('paoChapa')">
+            Personalizar
+        </button>
+
+    </div>
+
+</div>
+
+<div id="paoChapa" class="personalizacao">
+
+    <h4>🍞 Personalize seu pão</h4>
+
+    <label>
+        <input type="checkbox">
+        Queijo (+R$ 2,00)
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Presunto (+R$ 2,00)
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Ovo no prato (+R$ 2,00)
+    </label>
+
+</div>
+
+<div class="produto" data-produto="Pão com Mortadela">
+
+    <span>Pão com Mortadela</span>
+
+    <div class="acoes-produto">
+
+        <strong>R$ 14,00</strong>
+
+        <button onclick="adicionarProduto('Pão com Mortadela', 14)">
+            Adicionar
+        </button>
+
+    </div>
+
+</div>
+
+ <div class="produto" data-produto="Pão com Mortadela e Queijo">
+
+    <span>Pão com Mortadela e Queijo</span>
+
+    <div class="acoes-produto">
+
+        <strong>R$ 14,00</strong>
+
+        <button onclick="adicionarProduto('Pão com Mortadela e Queijo', 14)">
+            Adicionar
+        </button>
+
+    </div>
+
+</div>
+
+
+
+                    <div class="produto" data-produto="Salgados">
+    <span>Salgados</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 8,00</strong>
+        <button onclick="adicionarProduto('Salgados', 8)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+                   <div class="produto" data-produto="Pão de queijo">
+    <span>Pão de queijo</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 6,00</strong>
+        <button onclick="adicionarProduto('Pão de queijo', 6)">
+    Adicionar
+</button>
+    </div>
+</div>
+             
+                    <div class="produto" data-produto="Pão de queijo saida requeijão">
+    <span>Pão de queijo saida requeijão</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 7,00</strong>
+        <button onclick="adicionarProduto('Pão de queijo saida requeijão', 7)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+                  <div class="produto" data-produto="Pedaço de bolo">
+    <span>Pedaço de bolo</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 4,00</strong>
+        <button onclick="adicionarProduto('Pedaço de bolo', 4)">
+    Adicionar
+</button>
+    </div>
+</div>
+            
+
+        </section>
+
+
+        <!-- CALDOS -->
+
+        <section class="conteudo-aba ativa" id="caldos">
+
+            <h3>🍲 Caldos e Sopas</h3>
+
+            <div class="produto" data-produto="Caldo de mocotó">
+    <span>Caldo de mocotó</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 24,90</strong>
+            <button onclick="adicionarProduto('Caldo de mocotó', 24.90)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Caldo Verde">
+    <span>Caldo Verde</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 24,90</strong>
+      <button onclick="adicionarProduto('Caldo Verde', 24.90)">
+    Adicionar
+</button>
+     </div>
+</div>
+
+         
+            <div class="produto" data-produto="Canja de Galinha">
+    <span>Canja de Galinha</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 24,90</strong>
+      <button onclick="adicionarProduto('Canja de Galinha', 24.90)">
+    Adicionar
+</button>
+     </div>
+</div>
+
+           
+            <div class="produto" data-produto="Sopa de Ervilha">
+    <span>Sopa de Ervilha</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 24,90</strong>
+        <button onclick="adicionarProduto('Sopa de Ervilha', 24.90)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+         
+            <div class="produto" data-produto="Sopa de feijão">
+    <span>Sopa de feijão</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 24,90</strong>
+       <button onclick="adicionarProduto('Sopa de feijão', 24.90)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+
+            <div class="produto" data-produto="Sopa de Legumes">
+    <span>Sopa de Legumes</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 24,90</strong>
+        <button onclick="adicionarProduto('Sopa de Legumes', 24.90)">
+    Adicionar
+</button>
+    </div>
+</div>
+        </section>
+
+
+        <!-- PORÇÕES -->
+
+        <section class="conteudo-aba" id="porcoes">
+
+            <h3>🍟 Porções</h3>
+
+         
+            <div class="produto" data-produto="Batata Frita">
+    <span>Batata Frita</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 25,00</strong>
+        <button onclick="adicionarProduto('Batata Frita', 25.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+            
+            <div class="produto" data-produto="Calabresa">
+    <span>Calabresa</span>
+
+    <div class="acoes-produto">
+        <strong>R$30,00</strong>
+        <button onclick="adicionarProduto('Calabresa', 30.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+          
+            <div class="produto" data-produto="Salame">
+    <span>Salame</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 30,00</strong>
+        <button onclick="adicionarProduto('Salame', 30.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+         
+            <div class="produto" data-produto="Contra-filé">
+    <span>Contra-filé</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 50,00</strong>
+        <button onclick="adicionarProduto('Contra-filé', 50.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+          
+            <div class="produto" data-produto="Tábua de Frios">
+    <span>Tábua de Frios</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 45,99</strong>
+       <button onclick="adicionarProduto('Tábua de Frios', 45.99)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+        </section>
+
+
+        <!-- PIZZAS -->
+
+        <section class="conteudo-aba" id="pizzas">
+
+            <h3>🍕 Pizzas</h3>
+
+                  
+            <div class="produto" data-produto="Atum">
+
+    <span>Atum</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Atum - Grande', 47.99)">
+            Grande R$ 47,99
+        </button>
+
+        <button onclick="adicionarProduto('Atum - Broto', 28.99)">
+            Broto R$ 28,99
+        </button>
+
+    </div>
+
+</div>
+              <div class="produto" data-produto="Baiana">
+
+    <span>Baiana</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Baiana - Grande', 47.99)">
+            Grande R$ 47,99
+        </button>
+
+        <button onclick="adicionarProduto('Baiana - Broto', 28.99)">
+            Broto R$ 28,99
+        </button>
+
+    </div>
+
+</div>
+                <div class="produto" data-produto="calabresa">
+
+    <span>Calabresa</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Calabresa - Grande', 44.99)">
+            Grande R$ 44,99
+        </button>
+
+        <button onclick="adicionarProduto('Calabresa - Broto', 27.49)">
+            Broto R$ 27,49
+        </button>
+
+    </div>
+
+</div>
+
+                 <div class="produto" data-produto="Escarola">
+
+    <span>Escarola</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Escarola - Grande', 50.99)">
+            Grande R$ 50,99
+        </button>
+
+        <button onclick="adicionarProduto('Escarola - Broto', 30.49)">
+            Broto R$ 30,49
+        </button>
+
+    </div>
+
+</div>
+
+                  <div class="produto" data-produto="Espanhola">
+
+    <span>Espanhola</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Espanhola - Grande', 47.99)">
+            Grande R$ 47,99
+        </button>
+
+        <button onclick="adicionarProduto('Espanhola - Broto',35.99)">
+            Broto R$ 35,99
+        </button>
+
+    </div>
+
+</div>
+                <div class="produto" data-produto="Frango com Catupiry">
+
+    <span>Frango com Catupiry</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Frango com Catupiry - Grande', 50.99)">
+            Grande R$ 50,99
+        </button>
+
+        <button onclick="adicionarProduto('Frango com Catupiry - Broto', 30.49)">
+            Broto R$ 30,49
+        </button>
+
+    </div>
+
+</div><div class="produto" data-produto="Margherita">
+
+    <span>Margherita</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Margherita - Grande', 47.99)">
+            Grande R$ 47,99
+        </button>
+
+        <button onclick="adicionarProduto('Margherita - Broto', 28.99)">
+            Broto R$ 35,99
+        </button>
+
+    </div>
+
+</div>
+               <div class="produto" data-produto="Mussarela">
+
+    <span>Mussarela</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Mussarela - Grande', 44.99)">
+            Grande R$ 44,99
+        </button>
+
+        <button onclick="adicionarProduto('Mussarela - Broto', 27.49)">
+            Broto R$ 27,49
+        </button>
+
+    </div>
+
+</div>
+
+                 <div class="produto" data-produto="Lombo">
+
+    <span>Lombo</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Lombo - Grande', 54.99)">
+            Grande R$ 54,99
+        </button>
+
+        <button onclick="adicionarProduto('Lombo - Broto', 32.49)">
+            Broto R$ 32,49
+        </button>
+
+    </div>
+
+</div>
+
+                 <div class="produto" data-produto="Palmito">
+
+    <span>Palmito</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Palmito - Grande', 50.99)">
+            Grande R$ 50,99
+        </button>
+
+        <button onclick="adicionarProduto('Palmito - Broto', 30.49)">
+            Broto R$ 30,49
+        </button>
+
+    </div>
+
+</div>
+                 <div class="produto" data-produto="Portuguesa">
+
+    <span>Portuguesa</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Portuguesa - Grande', 50.99)">
+            Grande R$ 50,99
+        </button>
+
+        <button onclick="adicionarProduto('Portuguesa - Broto', 30.49)">
+            Broto R$ 30,49
+        </button>
+
+    </div>
+
+</div> 
+
+                  <div class="produto" data-produto="Peruana">
+
+    <span>Peruana</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('Peruana - Grande', 50.99)">
+            Grande R$ 50,99
+        </button>
+
+        <button onclick="adicionarProduto('Peruana - Broto', 30.49)">
+            Broto R$ 30,49
+        </button>
+
+    </div>
+
+</div>
+
+                 <div class="produto" data-produto="4 Queijos">
+
+    <span>4 Queijos</span>
+
+    <div class="acoes-produto">
+
+        <button onclick="adicionarProduto('4 Queijos - Grande', 54.99)">
+            Grande R$ 54,99
+        </button>
+
+        <button onclick="adicionarProduto('4 Queijos - Broto', 32.49)">
+            Broto R$ 32,49
+        </button>
+
+    </div>
+
+</div>
+        </section>
+
+
+        <!-- LANCHES -->
+
+        <section class="conteudo-aba" id="lanches">
+
+            <h3>🍔 Lanches</h3>
+    <div class="produto" data-produto="Americano">
+    <span>Americano</span>
+
+    <div class="acoes-produto">
+        <strong>R$21,00</strong>
+        <button onclick="adicionarProduto('Americano', 21.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Bauru">
+    <span>Bauru</span>
+
+    <div class="acoes-produto">
+        <strong>R$18,00</strong>
+        <button onclick="adicionarProduto('Bauru', 18.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Cachorro Quente">
+    <span>Cachorro Quente</span>
+
+    <div class="acoes-produto">
+        <strong>R$14,00</strong>
+        <button onclick="adicionarProduto('Cachorro Quente', 14.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Churrasco com Queijo">
+    <span>Churrasco com Queijo</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 24,00</strong>
+        <button onclick="adicionarProduto('Churrasco com Queijo', 24.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Churrasco Simples">
+    <span>Churrasco Simples</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 22,00</strong>
+        <button onclick="adicionarProduto('Churrasco Simples', 22.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Calabresa">
+    <span>Calabresa</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 21,00</strong>
+        <button onclick="adicionarProduto('Calabresa', 21.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Linguiça">
+    <span>Linguiça</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 21,00</strong>
+        <button onclick="adicionarProduto('Linguiça', 21.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Misto Quente">
+    <span>Misto Quente</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 16,00</strong>
+        <button onclick="adicionarProduto('Misto Quente', 16.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Mortadela">
+    <span>Mortadela</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 14,00</strong>
+        <button onclick="adicionarProduto('Mortadela', 14.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Pernil">
+    <span>Pernil</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 22,00</strong>
+        <button onclick="adicionarProduto('Pernil', 22.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Queijo Branco">
+    <span>Queijo Branco</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 22,00</strong>
+        <button onclick="adicionarProduto('Queijo Branco', 22.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Queijo Quente">
+    <span>Queijo Quente</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 16,00</strong>
+        <button onclick="adicionarProduto('Queijo Quente', 16.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="Salame com Queijo">
+    <span>Salame com Queijo</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 27,00</strong>
+        <button onclick="adicionarProduto('Salame com Queijo', 27.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="X-Bacon">
+    <span>X-Bacon</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 22,00</strong>
+        <button onclick="adicionarProduto('X-Bacon', 22.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+           <div class="produto" data-produto="x-Burguer">
+    <span>X-Burguer</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 18,00</strong>
+        <button onclick="adicionarProduto('X-Burguer', 18.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="X-Egg">
+    <span>X-Egg</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 21,00</strong>
+        <button onclick="adicionarProduto('X-Egg', 21.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="X-Frango">
+    <span>X-Frango</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 22,00</strong>
+        <button onclick="adicionarProduto('X-Frango', 22.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="X-Salada">
+    <span>X-Salada</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 22,00</strong>
+        <button onclick="adicionarProduto('X-Salada', 22.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="X-Salada Bacon">
+    <span>X-Salada Bacon</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 25,00</strong>
+        <button onclick="adicionarProduto('X-Salada Bacon', 25.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="X-Salada Duplo">
+    <span>X-Salada Duplo</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 27,00</strong>
+        <button onclick="adicionarProduto('X-Salada Duplo', 27.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+            <div class="produto" data-produto="X-Tudo">
+    <span>X-Tudo</span>
+
+    <div class="acoes-produto">
+        <strong>R$ 31,00</strong>
+        <button onclick="adicionarProduto('X-Tudo', 31.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+             <div class="produto" data-produto="X-Tudo no Prato">
+    <span>X-Tudo no Prato</span>
+
+    <div class="acoes-produto">
+        <strong>R$37,00</strong>
+        <button onclick="adicionarProduto('X-Tudo no Prato', 37.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+        </section>
+
+
+        <!-- BEBIDAS -->
+
+        <section class="conteudo-aba" id="bebidas">
+
+            <h3>🥤 Bebidas</h3>
+
+           <div class="produto" data-produto="Água">
+    <span>Água</span>
+
+    <div class="acoes-produto">
+        <strong>R$4,00</strong>
+        <button onclick="adicionarProduto('Água', 4.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+    <div class="produto" data-produto="Água com Gás">
+    <span>Água com Gás</span>
+
+    <div class="acoes-produto">
+        <strong>R$5,00</strong>
+        <button onclick="adicionarProduto('Água com Gás', 5.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+                <div class="produto" data-produto="Refrigerante 200ml">
+    <span>Refrigerante 200ml</span>
+
+    <div class="acoes-produto">
+        <strong>R$3,50</strong>
+        <button onclick="adicionarProduto('Refrigerante 200ml', 3.50)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+             <div class="produto" data-produto="Refrigerante 350ml">
+    <span>Refrigerante 350ml</span>
+
+    <div class="acoes-produto">
+        <strong>R$7,00</strong>
+        <button onclick="adicionarProduto('Refrigerante 350ml', 7.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+    <div class="produto" data-produto="Refrigerante 600ml">
+    <span>Refrigerante 600ml</span>
+
+    <div class="acoes-produto">
+        <strong>R$9,00</strong>
+        <button onclick="adicionarProduto('Refrigerante 600ml', 9.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+               <div class="produto" data-produto="Coca-Cola 2L">
+    <span>Coca-Cola 2L</span>
+
+    <div class="acoes-produto">
+        <strong>R$15,00</strong>
+        <button onclick="adicionarProduto('Coca-Cola 2L', 15.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+               <div class="produto" data-produto="Refrigerante 2L">
+    <span>Refrigerante 2L</span>
+
+    <div class="acoes-produto">
+        <strong>R$13,00</strong>
+        <button onclick="adicionarProduto('Refrigerante 2L', 13.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+               <div class="produto" data-produto="Suco Natural | Copo ">
+    <span>Suco Natural | Copo </span>
+
+    <div class="acoes-produto">
+        <strong>R$12,00</strong>
+        <button onclick="adicionarProduto('Suco Natural | Copo ', 12.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+    <div class="produto" data-produto="Suco Natural | Jarra ">
+    <span>Suco Natural | Jarra </span>
+
+    <div class="acoes-produto">
+        <strong>R$20,00</strong>
+        <button onclick="adicionarProduto('Suco Natural | Jarra ', 20.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+
+        </section>
+
+
+        <!-- CERVEJAS -->
+
+        <section class="conteudo-aba" id="cervejas">
+
+            <h3>🍺 Cervejas 600ml</h3>
+
+               <div class="produto" data-produto="Antarctica">
+    <span>Antarctica</span>
+
+    <div class="acoes-produto">
+        <strong>R$12,00</strong>
+        <button onclick="adicionarProduto('Antarctica', 12.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+               <div class="produto" data-produto="Skol">
+    <span>Skol</span>
+
+    <div class="acoes-produto">
+        <strong>R$12,00</strong>
+        <button onclick="adicionarProduto('Skol', 12.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+             <div class="produto" data-produto="Brahma">
+    <span>Brahma</span>
+
+    <div class="acoes-produto">
+        <strong>R$12,00</strong>
+        <button onclick="adicionarProduto('Brahma', 12.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+               <div class="produto" data-produto="Budweiser">
+    <span>Budweiser</span>
+
+    <div class="acoes-produto">
+        <strong>R$12,00</strong>
+        <button onclick="adicionarProduto('Budweiser', 12.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+               <div class="produto" data-produto="Original">
+    <span>Original</span>
+
+    <div class="acoes-produto">
+        <strong>R$14,00</strong>
+        <button onclick="adicionarProduto('Original', 14.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+                <div class="produto" data-produto="Spaten">
+    <span>Spaten</span>
+
+    <div class="acoes-produto">
+        <strong>R$17,00</strong>
+        <button onclick="adicionarProduto('Spaten', 17.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+              <div class="produto" data-produto="Heineken">
+    <span>Heineken</span>
+
+    <div class="acoes-produto">
+        <strong>R$18,00</strong>
+        <button onclick="adicionarProduto('Heineken', 18.00)">
+    Adicionar
+</button>
+    </div>
+</div>
+
+</section>
+
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>Padaria no Meu Quintal</p>
+
+        <p>Cafeteria e Mini Mercado</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT DAS ABAS -->
+
+    <script>
+
+        function mostrarAba(id, botao) {
+
+            const conteudos =
+                document.querySelectorAll(".conteudo-aba");
+
+            const abas =
+                document.querySelectorAll(".aba");
+
+
+            /* Esconde todos os conteúdos */
+
+            conteudos.forEach(function(conteudo) {
+
+                conteudo.classList.remove("ativa");
+
+            });
+
+
+            /* Remove a seleção das abas */
+
+            abas.forEach(function(aba) {
+
+                aba.classList.remove("ativa");
+
+            });
+
+
+            /* Mostra o conteúdo escolhido */
+
+            const conteudoSelecionado =
+                document.getElementById(id);
+
+            conteudoSelecionado.classList.add("ativa");
+
+
+            /* Seleciona o botão clicado */
+
+            botao.classList.add("ativa");
+
+        }
+
+     
+    </script>
+
+   <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+import {
+  getDatabase,
+  ref,
+  push,
+  onValue
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyDSWqXwZo-hLKFPAhtwEZK_GnM0T_1JcwY",
+  authDomain: "padaria-no-meu-quintal.firebaseapp.com",
+  databaseURL: "https://padaria-no-meu-quintal-default-rtdb.firebaseio.com",
+  projectId: "padaria-no-meu-quintal",
+  storageBucket: "padaria-no-meu-quintal.firebasestorage.app",
+  messagingSenderId: "149538172760",
+  appId: "1:149538172760:web:afa3ac3fc9240bc37a7f2d"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+window.database = database;
+window.ref = ref;
+window.push = push;
+
+onValue(ref(database, "produtos"), (snapshot) => {
+
+    const produtos = snapshot.val();
+
+    if (!produtos) return;
+
+    document.querySelectorAll(".produto").forEach(produto => {
+
+        const nome =
+            produto.dataset.produto;
+
+        if (produtos[nome] === false) {
+            produto.style.display = "none";
+        } else {
+            produto.style.display = "flex";
+        }
+
+    });
+
+});
+
+</script>
+
+    <script src="script.js"></script>
+
+
+
+</body>
+</html>
 
 <div class="dados-pedido">
 
