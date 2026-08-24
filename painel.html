@@ -136,11 +136,13 @@ const firebaseConfig = {
     projectId: "padaria-no-meu-quintal",
     storageBucket: "padaria-no-meu-quintal.firebasestorage.app",
     messagingSenderId: "149538172760",
-    appId: "SEU_APP_ID"
+    appId:"1:149538172760:web:afa3ac3fc9240bc37a7f2d"
 };
 
 const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
+
+console.log("FIREBASE INICIADO");
 
 window.mostrarAba = function(aba){
 
@@ -153,131 +155,14 @@ window.mostrarAba = function(aba){
     document.getElementById("aba-" + aba)
         .style.display = "block";
 };
+ 
 
-window.alterarProduto = function(nome, status){
-
-    window.toggleCategoria = function(id){
-
-    const categoria = document.getElementById(id);
-
-    if(categoria.style.display === "none"){
-        categoria.style.display = "block";
-    }else{
-        categoria.style.display = "none";
-    }
-
-};
-
-    set(
-        ref(database, "produtos/" + nome),
-        status
-    );
-
-};
 
 const listaProdutos = document.getElementById("lista-produtos");
-
 const campoBusca = document.getElementById("buscarProduto");
 
-const categorias = {
 
-    "☕ Café da Manhã": [
-        "Café com leite",
-        "Café Puro",
-        "Chocolate quente",
-        "Café expresso",
-        "Capuccino",
-        "Pingado",
-        "Pão com ovo",
-        "Saida requeijão",
-        "Pão na chapa",
-        "Pão com Mortadela",
-        "Pão com Mortadela e Queijo",
-        "Salgados",
-        "Pão de queijo",
-        "Pão de queijo saida requeijão",
-        "Pedaço de bolo"
-    ],
-
-    "🍲 Caldos": [
-        "Caldo de mocotó",
-        "Caldo Verde",
-        "Canja de Galinha",
-        "Sopa de Ervilha",
-        "Sopa de feijão",
-        "Sopa de Legumes"
-    ],
-
-    "🍟 Porções": [
-        "Batata Frita",
-        "Calabresa",
-        "Salame",
-        "Contra-filé",
-        "Tábua de Frios"
-    ],
-
-    "🍕 Pizzas": [
-        "Atum",
-        "Baiana",
-        "Escarola",
-        "Espanhola",
-        "Frango com Catupiry",
-        "Marguerita",
-        "Mussarela",
-        "Lombo",
-        "Palmito",
-        "Portuguesa",
-        "Peruana",
-        "4 Queijos"
-    ],
-
-    "🍔 Lanches": [
-        "Americano",
-        "Bauru",
-        "Cachorro Quente",
-        "Churrasco com Queijo",
-        "Churrasco Simples",
-        "Linguiça",
-        "Misto Quente",
-        "Mortadela",
-        "Pernil",
-        "Queijo Branco",
-        "Queijo Quente",
-        "Salame com Queijo",
-        "X-Bacon",
-        "X-Burguer",
-        "X-Egg",
-        "X-Frango",
-        "X-Salada",
-        "X-Salada Bacon",
-        "X-Salada Duplo",
-        "X-Tudo",
-        "X-Tudo no Prato"
-    ],
-
-    "🥤 Bebidas": [
-        "Água",
-        "Água com Gás",
-        "Refrigerante 200ml",
-        "Refrigerante 350ml",
-        "Refrigerante 600ml",
-        "Coca-Cola 2L",
-        "Refrigerante 2L",
-        "Suco Natural | Copo",
-        "Suco Natural | Jarra"
-    ],
-
-    "🍺 Cervejas": [
-        "Antarctica",
-        "Skol",
-        "Brahma",
-        "Budweiser",
-        "Original",
-        "Spaten",
-        "Heineken"
-    ]
-
-};
+ 
 let dadosProdutos = {};
 
 let categoriasAbertas = {};
@@ -286,85 +171,154 @@ function mostrarProdutos() {
 
     listaProdutos.innerHTML = "";
 
-    const filtro = campoBusca.value.toLowerCase().trim();
+   const filtro =
+    campoBusca.value.toLowerCase().trim();
 
+    const categorias = {};
+
+
+    // Separa os produtos por categoria
+    for (let nome in dadosProdutos) {
+
+        const produto = dadosProdutos[nome];
+
+        if (!produto) {
+            continue;
+        }
+
+        if (
+            !nome.toLowerCase().includes(filtro)
+        ) {
+            continue;
+        }
+
+        const categoria = produto.categoria;
+
+        if (!categorias[categoria]) {
+            categorias[categoria] = [];
+        }
+
+        categorias[categoria].push(produto);
+    }
+
+
+    // Cria cada categoria
     for (let categoria in categorias) {
 
-        let encontrouProduto = false;
+        const produtos = categorias[categoria];
+
         let produtosHTML = "";
 
-        categorias[categoria].forEach(nome => {
 
-            if (!nome.toLowerCase().includes(filtro)) {
-                return;
-            }
+        produtos.forEach(produto => {
 
-            encontrouProduto = true;
-
-            const ativo = dadosProdutos[nome] !== false;
+            const ativo = produto.ativo;
 
             produtosHTML += `
+
                 <div class="pedido">
 
                     <p>
-                        ${ativo ? "🟢" : "🔴"} ${nome}
+                        ${ativo ? "🟢" : "🔴"}
+                        ${produto.nome}
                     </p>
 
-                    <button onclick="alterarProduto('${nome}', ${!ativo})">
-                        ${ativo ? "Desativar" : "Ativar"}
+                    <button
+                        onclick="alterarProduto(
+                            '${produto.id}',
+                            ${!ativo}
+                        )"
+                    >
+                        ${ativo
+                            ? "Desativar"
+                            : "Ativar"}
                     </button>
 
                 </div>
+
             `;
         });
 
-        if (encontrouProduto) {
 
-            // Se a categoria ainda não tiver estado definido,
-            // ela começa aberta.
-            if (categoriasAbertas[categoria] === undefined) {
-                categoriasAbertas[categoria] = true;
-            }
+        // Categoria começa aberta
+        if (
+            categoriasAbertas[categoria]
+            === undefined
+        ) {
 
-            const display =
-                categoriasAbertas[categoria]
-                ? "block"
-                : "none";
+            categoriasAbertas[categoria] = true;
 
-            listaProdutos.innerHTML += `
-                <h3
-                    onclick="toggleCategoria('${categoria}')"
-                    style="
-                        cursor:pointer;
-                        background:#542d20;
-                        color:white;
-                        padding:10px;
-                        border-radius:8px;
-                        margin-top:10px;
-                    "
-                >
-                    ${categoria}
-                </h3>
-
-                <div style="display:${display};">
-                    ${produtosHTML}
-                </div>
-            `;
         }
+
+
+        const display =
+            categoriasAbertas[categoria]
+            ? "block"
+            : "none";
+
+
+        listaProdutos.innerHTML += `
+
+            <h3
+                onclick="toggleCategoria('${categoria}')"
+                style="
+                    cursor:pointer;
+                    background:#542d20;
+                    color:white;
+                    padding:10px;
+                    border-radius:8px;
+                    margin-top:10px;
+                "
+            >
+                ${categoria}
+            </h3>
+
+
+            <div style="display:${display};">
+
+                ${produtosHTML}
+
+            </div>
+
+        `;
     }
 }
 
 
-window.alterarProduto = function(nome, status){
+window.alterarProduto =
+function(id, status) {
 
     set(
-        ref(database, "produtos/" + nome),
+        ref(
+            database,
+            "catalogo/" + id + "/ativo"
+        ),
         status
-    );
+    )
+
+    .then(() => {
+
+        console.log(
+            "Produto alterado!"
+        );
+
+    })
+
+    .catch((erro) => {
+
+        console.error(erro);
+
+        alert(
+            "Erro ao alterar o produto."
+        );
+
+    });
 
 };
 
-window.toggleCategoria = function(categoria){
+
+window.toggleCategoria =
+function(categoria) {
 
     categoriasAbertas[categoria] =
         !categoriasAbertas[categoria];
@@ -373,10 +327,29 @@ window.toggleCategoria = function(categoria){
 
 };
 
+onValue(ref(database, "catalogo"), (snapshot) => {
 
-onValue(ref(database, "produtos"), (snapshot) => {
+    const catalogo = snapshot.val() || {};
 
-    dadosProdutos = snapshot.val() || {};
+    console.log(catalogo);
+
+    dadosProdutos = {};
+
+    categoriasAbertas = {};
+
+    for (let id in catalogo) {
+
+        const produto = catalogo[id];
+
+        dadosProdutos[produto.nome] = {
+            id: id,
+            nome: produto.nome,
+            preco: produto.preco,
+            categoria: produto.categoria,
+            ativo: produto.ativo !== false
+        };
+
+    }
 
     mostrarProdutos();
 
@@ -387,7 +360,7 @@ campoBusca.addEventListener("input", () => {
     mostrarProdutos();
 
 });
-     
+
 
 window.concluirPedido = function(id){
 
