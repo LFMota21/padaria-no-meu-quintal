@@ -309,14 +309,9 @@ function mostrarProdutos() {
             encontrouProduto = true;
 
 
-        const id = nome
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "_");
+       const id = gerarId(nome);
 
-const ativo =
-    dadosProdutos[id] !== false;
+const ativo = dadosProdutos[id] !== false;
 
             produtosHTML += `
 
@@ -425,14 +420,11 @@ window.alterarProduto = function(nome, status) {
             erro
         );
 
-        alert(
-            "Erro ao alterar o produto."
-        );
+        alert("Erro ao alterar o produto.");
 
     });
 
 };
-
 
 window.toggleCategoria =
 function(categoria) {
