@@ -298,9 +298,14 @@ function mostrarProdutos() {
             encontrouProduto = true;
 
 
-            const ativo =
-                dadosProdutos[nome] !== false;
+        const id = nome
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "_");
 
+const ativo =
+    dadosProdutos[id] !== false;
 
             produtosHTML += `
 
@@ -381,16 +386,28 @@ function mostrarProdutos() {
 }
 
 
-window.alterarProduto =
-function(nome, status) {
+window.alterarProduto = function(nome, status) {
+
+    const id = nome
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "_");
 
     set(
         ref(
             database,
-            "produtos/" + nome
+            "produtos/" + id
         ),
         status
-    );
+    )
+    .then(() => {
+        console.log(nome + " alterado!");
+    })
+    .catch((erro) => {
+        console.error(erro);
+        alert("Erro ao alterar o produto.");
+    });
 
 };
 
