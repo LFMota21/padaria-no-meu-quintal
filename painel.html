@@ -428,10 +428,13 @@ campoBusca.addEventListener(
     }
 );
 
+    window.concluirPedido = function(id) {
+
     remove(
         ref(database, "pedidos/" + id)
     );
 
+};
  
 
 
