@@ -161,121 +161,8 @@ window.mostrarAba = function(aba){
 const listaProdutos = document.getElementById("lista-produtos");
 const campoBusca = document.getElementById("buscarProduto");
 
-
- 
-const categorias = {
-
-    "☕ Café da Manhã": [
-        "Café com leite",
-        "Café Puro",
-        "Chocolate quente",
-        "Café expresso",
-        "Capuccino",
-        "Pingado",
-        "Pão com ovo",
-        "Saida requeijão",
-        "Pão na chapa",
-        "Pão com Mortadela",
-        "Pão com Mortadela e Queijo",
-        "Salgados",
-        "Pão de queijo",
-        "Pão de queijo saida requeijão",
-        "Pedaço de bolo"
-    ],
-
-    "🍲 Caldos": [
-        "Caldo de mocotó",
-        "Caldo Verde",
-        "Canja de Galinha",
-        "Sopa de Ervilha",
-        "Sopa de feijão",
-        "Sopa de Legumes"
-    ],
-
-    "🍟 Porções": [
-        "Batata Frita",
-        "Calabresa",
-        "Salame",
-        "Contra-filé",
-        "Tábua de Frios"
-    ],
-
-    "🍕 Pizzas": [
-        "Atum",
-        "Baiana",
-        "Escarola",
-        "Espanhola",
-        "Frango com Catupiry",
-        "Marguerita",
-        "Mussarela",
-        "Lombo",
-        "Palmito",
-        "Portuguesa",
-        "Peruana",
-        "4 Queijos"
-    ],
-
-    "🍔 Lanches": [
-        "Americano",
-        "Bauru",
-        "Cachorro Quente",
-        "Churrasco com Queijo",
-        "Churrasco Simples",
-        "Linguiça",
-        "Misto Quente",
-        "Mortadela",
-        "Pernil",
-        "Queijo Branco",
-        "Queijo Quente",
-        "Salame com Queijo",
-        "X-Bacon",
-        "X-Burguer",
-        "X-Egg",
-        "X-Frango",
-        "X-Salada",
-        "X-Salada Bacon",
-        "X-Salada Duplo",
-        "X-Tudo",
-        "X-Tudo no Prato"
-    ],
-
-    "🥤 Bebidas": [
-        "Água",
-        "Água com Gás",
-        "Refrigerante 200ml",
-        "Refrigerante 350ml",
-        "Refrigerante 600ml",
-        "Coca-Cola 2L",
-        "Refrigerante 2L",
-        "Suco Natural | Copo",
-        "Suco Natural | Jarra"
-    ],
-
-    "🍺 Cervejas": [
-        "Antarctica",
-        "Skol",
-        "Brahma",
-        "Budweiser",
-        "Original",
-        "Spaten",
-        "Heineken"
-    ]
-
-};
-
-
-let dadosProdutos = {};
-
+let dadosCatalogo = {};
 let categoriasAbertas = {};
-
-function gerarId(nome) {
-
-    return nome
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-zA-Z0-9]/g, "_");
-
-}
 
 
 function mostrarProdutos() {
@@ -283,17 +170,56 @@ function mostrarProdutos() {
     listaProdutos.innerHTML = "";
 
     const filtro =
-        campoBusca.value.toLowerCase().trim();
+        campoBusca.value
+        .toLowerCase()
+        .trim();
 
 
-    for (let categoria in categorias) {
+    const categorias = {};
+
+
+    for (const id in dadosCatalogo) {
+
+        const produto =
+            dadosCatalogo[id];
+
+
+        if (!produto) {
+            continue;
+        }
+
+
+        const categoria =
+            produto.categoria || "Sem categoria";
+
+
+        if (!categorias[categoria]) {
+
+            categorias[categoria] = [];
+
+        }
+
+
+        categorias[categoria].push({
+            id: id,
+            ...produto
+        });
+
+    }
+
+
+    for (const categoria in categorias) {
 
         let produtosHTML = "";
 
         let encontrouProduto = false;
 
 
-        categorias[categoria].forEach(nome => {
+        categorias[categoria].forEach(produto => {
+
+            const nome =
+                produto.nome || "";
+
 
             if (
                 !nome
@@ -306,9 +232,10 @@ function mostrarProdutos() {
 
             encontrouProduto = true;
 
-const id = gerarId(nome);
 
-const ativo = dadosProdutos[id] !== false;
+            const ativo =
+                produto.ativo !== false;
+
 
             produtosHTML += `
 
@@ -319,13 +246,20 @@ const ativo = dadosProdutos[id] !== false;
                         ${nome}
                     </p>
 
+                    <p>
+                        R$ ${Number(produto.preco || 0)
+                            .toFixed(2)
+                            .replace(".", ",")}
+                    </p>
+
                     <button
                         onclick="alterarProduto(
-                            '${nome}',
+                            '${produto.id}',
                             ${!ativo}
                         )"
                     >
-                        ${ativo
+                        ${
+                            ativo
                             ? "Desativar"
                             : "Ativar"
                         }
@@ -339,7 +273,9 @@ const ativo = dadosProdutos[id] !== false;
 
 
         if (!encontrouProduto) {
+
             continue;
+
         }
 
 
@@ -359,7 +295,7 @@ const ativo = dadosProdutos[id] !== false;
             : "none";
 
 
-        listaProdutos.innerHTML += `
+        produtosHTML = `
 
             <h3
                 onclick="toggleCategoria('${categoria}')"
@@ -375,7 +311,6 @@ const ativo = dadosProdutos[id] !== false;
                 ${categoria}
             </h3>
 
-
             <div style="display:${display};">
 
                 ${produtosHTML}
@@ -384,44 +319,50 @@ const ativo = dadosProdutos[id] !== false;
 
         `;
 
+
+        listaProdutos.innerHTML +=
+            produtosHTML;
+
     }
 
 }
 
 
-window.alterarProduto = function(nome, status) {
 
-    const id = gerarId(nome);
+window.alterarProduto =
+function(id, status) {
 
     set(
-        ref(database, "produtos/" + id),
+        ref(
+            database,
+            "catalogo/" + id + "/ativo"
+        ),
         status
     )
+
     .then(() => {
 
         console.log(
-            "Produto atualizado:",
+            "Produto alterado:",
             id,
             status
         );
 
-        dadosProdutos[id] = status;
-
-        mostrarProdutos();
-
     })
+
     .catch((erro) => {
 
-        console.error(
-            "Erro no Firebase:",
-            erro
-        );
+        console.error(erro);
 
-        alert("Erro ao alterar o produto.");
+        alert(
+            "Erro ao alterar o produto."
+        );
 
     });
 
 };
+
+
 
 window.toggleCategoria =
 function(categoria) {
@@ -429,22 +370,26 @@ function(categoria) {
     categoriasAbertas[categoria] =
         !categoriasAbertas[categoria];
 
+
     mostrarProdutos();
 
 };
 
 
+
 onValue(
-    ref(database, "produtos"),
+    ref(database, "catalogo"),
     (snapshot) => {
 
-        dadosProdutos =
+        dadosCatalogo =
             snapshot.val() || {};
+
 
         mostrarProdutos();
 
     }
 );
+
 
 
 campoBusca.addEventListener(
