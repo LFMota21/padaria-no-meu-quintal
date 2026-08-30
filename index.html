@@ -1293,9 +1293,22 @@ onValue(ref(database, "catalogo"), (snapshot) => {
 
 
         const produtoExistente =
-            categoria.querySelector(
-                `[data-catalogo-id="${id}"]`
-            );
+    Array.from(
+        categoria.querySelectorAll(".produto")
+    ).find(item => {
+
+        const nomeProduto =
+            item.querySelector("span");
+
+        return nomeProduto &&
+            nomeProduto.textContent
+                .trim()
+                .toLowerCase() ===
+            produto.nome
+                .trim()
+                .toLowerCase();
+
+    });
 
 
         // Se o produto estiver desativado

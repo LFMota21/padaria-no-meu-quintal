@@ -163,56 +163,144 @@ const campoBusca = document.getElementById("buscarProduto");
 
 
  
+const categorias = {
+
+    "☕ Café da Manhã": [
+        "Café com leite",
+        "Café Puro",
+        "Chocolate quente",
+        "Café expresso",
+        "Capuccino",
+        "Pingado",
+        "Pão com ovo",
+        "Saida requeijão",
+        "Pão na chapa",
+        "Pão com Mortadela",
+        "Pão com Mortadela e Queijo",
+        "Salgados",
+        "Pão de queijo",
+        "Pão de queijo saida requeijão",
+        "Pedaço de bolo"
+    ],
+
+    "🍲 Caldos": [
+        "Caldo de mocotó",
+        "Caldo Verde",
+        "Canja de Galinha",
+        "Sopa de Ervilha",
+        "Sopa de feijão",
+        "Sopa de Legumes"
+    ],
+
+    "🍟 Porções": [
+        "Batata Frita",
+        "Calabresa",
+        "Salame",
+        "Contra-filé",
+        "Tábua de Frios"
+    ],
+
+    "🍕 Pizzas": [
+        "Atum",
+        "Baiana",
+        "Escarola",
+        "Espanhola",
+        "Frango com Catupiry",
+        "Marguerita",
+        "Mussarela",
+        "Lombo",
+        "Palmito",
+        "Portuguesa",
+        "Peruana",
+        "4 Queijos"
+    ],
+
+    "🍔 Lanches": [
+        "Americano",
+        "Bauru",
+        "Cachorro Quente",
+        "Churrasco com Queijo",
+        "Churrasco Simples",
+        "Linguiça",
+        "Misto Quente",
+        "Mortadela",
+        "Pernil",
+        "Queijo Branco",
+        "Queijo Quente",
+        "Salame com Queijo",
+        "X-Bacon",
+        "X-Burguer",
+        "X-Egg",
+        "X-Frango",
+        "X-Salada",
+        "X-Salada Bacon",
+        "X-Salada Duplo",
+        "X-Tudo",
+        "X-Tudo no Prato"
+    ],
+
+    "🥤 Bebidas": [
+        "Água",
+        "Água com Gás",
+        "Refrigerante 200ml",
+        "Refrigerante 350ml",
+        "Refrigerante 600ml",
+        "Coca-Cola 2L",
+        "Refrigerante 2L",
+        "Suco Natural | Copo",
+        "Suco Natural | Jarra"
+    ],
+
+    "🍺 Cervejas": [
+        "Antarctica",
+        "Skol",
+        "Brahma",
+        "Budweiser",
+        "Original",
+        "Spaten",
+        "Heineken"
+    ]
+
+};
+
+
 let dadosProdutos = {};
 
 let categoriasAbertas = {};
+
 
 function mostrarProdutos() {
 
     listaProdutos.innerHTML = "";
 
-   const filtro =
-    campoBusca.value.toLowerCase().trim();
-
-    const categorias = {};
+    const filtro =
+        campoBusca.value.toLowerCase().trim();
 
 
-    // Separa os produtos por categoria
-    for (let nome in dadosProdutos) {
-
-        const produto = dadosProdutos[nome];
-
-        if (!produto) {
-            continue;
-        }
-
-        if (
-            !nome.toLowerCase().includes(filtro)
-        ) {
-            continue;
-        }
-
-        const categoria = produto.categoria;
-
-        if (!categorias[categoria]) {
-            categorias[categoria] = [];
-        }
-
-        categorias[categoria].push(produto);
-    }
-
-
-    // Cria cada categoria
     for (let categoria in categorias) {
-
-        const produtos = categorias[categoria];
 
         let produtosHTML = "";
 
+        let encontrouProduto = false;
 
-        produtos.forEach(produto => {
 
-            const ativo = produto.ativo;
+        categorias[categoria].forEach(nome => {
+
+            if (
+                !nome
+                .toLowerCase()
+                .includes(filtro)
+            ) {
+                return;
+            }
+
+
+            encontrouProduto = true;
+
+
+            const ativo =
+                dadosProdutos[nome] !== false;
+
 
             produtosHTML += `
 
@@ -220,27 +308,33 @@ function mostrarProdutos() {
 
                     <p>
                         ${ativo ? "🟢" : "🔴"}
-                        ${produto.nome}
+                        ${nome}
                     </p>
 
                     <button
                         onclick="alterarProduto(
-                            '${produto.id}',
+                            '${nome}',
                             ${!ativo}
                         )"
                     >
                         ${ativo
                             ? "Desativar"
-                            : "Ativar"}
+                            : "Ativar"
+                        }
                     </button>
 
                 </div>
 
             `;
+
         });
 
 
-        // Categoria começa aberta
+        if (!encontrouProduto) {
+            continue;
+        }
+
+
         if (
             categoriasAbertas[categoria]
             === undefined
@@ -281,38 +375,22 @@ function mostrarProdutos() {
             </div>
 
         `;
+
     }
+
 }
 
 
 window.alterarProduto =
-function(id, status) {
+function(nome, status) {
 
     set(
         ref(
             database,
-            "catalogo/" + id + "/ativo"
+            "produtos/" + nome
         ),
         status
-    )
-
-    .then(() => {
-
-        console.log(
-            "Produto alterado!"
-        );
-
-    })
-
-    .catch((erro) => {
-
-        console.error(erro);
-
-        alert(
-            "Erro ao alterar o produto."
-        );
-
-    });
+    );
 
 };
 
@@ -327,49 +405,33 @@ function(categoria) {
 
 };
 
-onValue(ref(database, "catalogo"), (snapshot) => {
 
-    const catalogo = snapshot.val() || {};
+onValue(
+    ref(database, "produtos"),
+    (snapshot) => {
 
-    console.log(catalogo);
+        dadosProdutos =
+            snapshot.val() || {};
 
-    dadosProdutos = {};
-
-    categoriasAbertas = {};
-
-    for (let id in catalogo) {
-
-        const produto = catalogo[id];
-
-        dadosProdutos[produto.nome] = {
-            id: id,
-            nome: produto.nome,
-            preco: produto.preco,
-            categoria: produto.categoria,
-            ativo: produto.ativo !== false
-        };
+        mostrarProdutos();
 
     }
-
-    mostrarProdutos();
-
-});
-
-campoBusca.addEventListener("input", () => {
-
-    mostrarProdutos();
-
-});
+);
 
 
-window.concluirPedido = function(id){
+campoBusca.addEventListener(
+    "input",
+    () => {
+
+        mostrarProdutos();
+
+    }
+);
 
     remove(
         ref(database, "pedidos/" + id)
     );
 
-
-}
  
 
 
